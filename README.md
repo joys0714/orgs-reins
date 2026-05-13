@@ -21,6 +21,10 @@ Reins is a security control layer for AI agents — it inspects every action an 
 
 If you're an engineer who wants to write your own policies, you probably want [pegasi-ai/reins](https://github.com/pegasi-ai/reins) directly.
 
+## What's here today
+
+- [`docs/when-blocked.md`](./docs/when-blocked.md) — runbook for "Reins blocked my agent, what do I do?" Read this one first if you are a non-technical user.
+
 ## Status
 
 Early-stage scaffold. The full structure (skills, policies, docs, install scripts) is being built out one focused PR at a time. Check the PR list to see what's in flight.
