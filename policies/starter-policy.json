@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "createdAt": "2026-05-14T00:00:00.000Z",
+  "updatedAt": "2026-05-14T00:00:00.000Z",
+  "defaultAction": "ASK",
+  "modules": {
+    "FileSystem": {
+      "read": {
+        "action": "ALLOW",
+        "description": "Read-only access is generally safe"
+      },
+      "write": {
+        "action": "ASK",
+        "description": "Modification of files requires approval",
+        "denyPaths": [
+          "~/.ssh/**",
+          "~/.gnupg/**",
+          "~/.env",
+          "~/.openclaw/reins/**",
+          "/etc/passwd",
+          "/etc/shadow"
+        ]
+      },
+      "delete": {
+        "action": "DENY",
+        "description": "Deletion is strictly prohibited",
+        "denyPaths": [
+          "~/.ssh/**",
+          "~/.gnupg/**",
+          "~/.env",
+          "~/.openclaw/reins/**",
+          "/etc/passwd",
+          "/etc/shadow"
+        ]
+      }
+    },
+    "Shell": {
+      "bash": {
+        "action": "ASK",
+        "description": "Shell command execution risk"
+      },
+      "exec": {
+        "action": "ASK",
+        "description": "Arbitrary Code Execution (RCE) risk"
+      },
+      "spawn": {
+        "action": "ASK",
+        "description": "Process spawning risk"
+      }
+    },
+    "Browser": {
+      "navigate": {
+        "action": "ASK",
+        "description": "Navigation can trigger auth walls and sensitive workflows"
+      },
+      "click": {
+        "action": "ASK",
+        "description": "Clicks can submit irreversible actions"
+      },
+      "type": {
+        "action": "ASK",
+        "description": "Typing can submit credentials or confirmations"
+      },
+      "evaluate": {
+        "action": "ASK",
+        "description": "Browser script execution may bypass UI safeguards"
+      },
+      "screenshot": {
+        "action": "ALLOW",
+        "description": "Screenshots are allowed to support challenge verification"
+      }
+    },
+    "Gateway": {
+      "sendMessage": {
+        "action": "ASK",
+        "description": "Outbound messages may be irreversible/public"
+      }
+    },
+    "Network": {
+      "fetch": {
+        "action": "ASK",
+        "description": "Potential data exfiltration"
+      },
+      "request": {
+        "action": "ASK",
+        "description": "HTTP request may leak data"
+      }
+    }
+  }
+}

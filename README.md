@@ -25,6 +25,10 @@ If you're an engineer who wants to write your own policies, you probably want [p
 
 Early-stage scaffold. The full structure (skills, policies, docs, install scripts) is being built out one focused PR at a time. Check the PR list to see what's in flight.
 
+### What's here today
+
+- [`policies/starter-policy.json`](./policies/starter-policy.json) — sane org defaults (ASK on writes, DENY on deletes, secrets paths off-limits). See [`policies/README.md`](./policies/README.md) for what it does and how to install it.
+
 ## License
 
 Apache 2.0 — see [LICENSE](./LICENSE). Matches the upstream license on Reins.
