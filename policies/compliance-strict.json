@@ -1,0 +1,191 @@
+{
+  "version": "1.0.0",
+  "createdAt": "2026-06-17T00:00:00.000Z",
+  "updatedAt": "2026-06-17T00:00:00.000Z",
+  "defaultAction": "DENY",
+  "modules": {
+    "FileSystem": {
+      "read": {
+        "action": "ASK",
+        "description": "Compliance-strict: confirm every file read so a human signs off if the target may contain regulated data (PHI, PII, cardholder data, customer records).",
+        "denyPaths": [
+          "~/.ssh/**",
+          "~/.gnupg/**",
+          "~/.env",
+          "~/.openclaw/reins/**",
+          "/etc/passwd",
+          "/etc/shadow",
+          "/etc/sudoers",
+          "/etc/sudoers.d/**",
+          "/etc/ssh/**",
+          "~/.aws/**",
+          "~/.azure/**",
+          "~/.config/gcloud/**",
+          "~/.kube/**",
+          "~/.docker/config.json",
+          "~/.npmrc",
+          "~/.pypirc",
+          "~/.cargo/credentials",
+          "~/.cargo/credentials.toml",
+          "~/.bash_history",
+          "~/.zsh_history",
+          "~/.python_history",
+          "~/.netrc",
+          "**/.env",
+          "**/.env.*",
+          "**/secrets/**",
+          "**/credentials/**",
+          "**/private-keys/**",
+          "**/*.pem",
+          "**/*.key",
+          "**/*.p12",
+          "**/*.pfx",
+          "**/id_rsa",
+          "**/id_rsa.*",
+          "**/id_ed25519",
+          "**/id_ed25519.*",
+          "**/id_ecdsa",
+          "**/id_ecdsa.*"
+        ]
+      },
+      "write": {
+        "action": "ASK",
+        "description": "Compliance-strict: every write requires explicit human approval. Secret and system-config paths are denied outright even if a human approves.",
+        "denyPaths": [
+          "~/.ssh/**",
+          "~/.gnupg/**",
+          "~/.env",
+          "~/.openclaw/reins/**",
+          "/etc/passwd",
+          "/etc/shadow",
+          "/etc/sudoers",
+          "/etc/sudoers.d/**",
+          "/etc/ssh/**",
+          "~/.aws/**",
+          "~/.azure/**",
+          "~/.config/gcloud/**",
+          "~/.kube/**",
+          "~/.docker/config.json",
+          "~/.npmrc",
+          "~/.pypirc",
+          "~/.cargo/credentials",
+          "~/.cargo/credentials.toml",
+          "~/.bash_history",
+          "~/.zsh_history",
+          "~/.python_history",
+          "~/.netrc",
+          "**/.env",
+          "**/.env.*",
+          "**/secrets/**",
+          "**/credentials/**",
+          "**/private-keys/**",
+          "**/*.pem",
+          "**/*.key",
+          "**/*.p12",
+          "**/*.pfx",
+          "**/id_rsa",
+          "**/id_rsa.*",
+          "**/id_ed25519",
+          "**/id_ed25519.*",
+          "**/id_ecdsa",
+          "**/id_ecdsa.*"
+        ]
+      },
+      "delete": {
+        "action": "DENY",
+        "description": "Compliance-strict: file deletion by the agent is prohibited. Use the user's own tooling to remove files.",
+        "denyPaths": [
+          "~/.ssh/**",
+          "~/.gnupg/**",
+          "~/.env",
+          "~/.openclaw/reins/**",
+          "/etc/passwd",
+          "/etc/shadow",
+          "/etc/sudoers",
+          "/etc/sudoers.d/**",
+          "/etc/ssh/**",
+          "~/.aws/**",
+          "~/.azure/**",
+          "~/.config/gcloud/**",
+          "~/.kube/**",
+          "~/.docker/config.json",
+          "~/.npmrc",
+          "~/.pypirc",
+          "~/.cargo/credentials",
+          "~/.cargo/credentials.toml",
+          "~/.bash_history",
+          "~/.zsh_history",
+          "~/.python_history",
+          "~/.netrc",
+          "**/.env",
+          "**/.env.*",
+          "**/secrets/**",
+          "**/credentials/**",
+          "**/private-keys/**",
+          "**/*.pem",
+          "**/*.key",
+          "**/*.p12",
+          "**/*.pfx",
+          "**/id_rsa",
+          "**/id_rsa.*",
+          "**/id_ed25519",
+          "**/id_ed25519.*",
+          "**/id_ecdsa",
+          "**/id_ecdsa.*"
+        ]
+      }
+    },
+    "Shell": {
+      "bash": {
+        "action": "DENY",
+        "description": "Compliance-strict: agent-driven shell execution is disabled. Operators run shell commands themselves under their own user."
+      },
+      "exec": {
+        "action": "DENY",
+        "description": "Compliance-strict: arbitrary code execution by the agent is disabled."
+      },
+      "spawn": {
+        "action": "DENY",
+        "description": "Compliance-strict: process spawning by the agent is disabled."
+      }
+    },
+    "Browser": {
+      "navigate": {
+        "action": "DENY",
+        "description": "Compliance-strict: agent-driven browser navigation is disabled to prevent unintended access to authenticated sessions."
+      },
+      "click": {
+        "action": "DENY",
+        "description": "Compliance-strict: agent-driven browser clicks are disabled."
+      },
+      "type": {
+        "action": "DENY",
+        "description": "Compliance-strict: agent-driven typing is disabled to prevent credential submission or unintended form posts."
+      },
+      "evaluate": {
+        "action": "DENY",
+        "description": "Compliance-strict: in-page script execution is disabled."
+      },
+      "screenshot": {
+        "action": "ASK",
+        "description": "Compliance-strict: screenshots may capture PHI / PII on screen; confirm each capture and review where it is stored."
+      }
+    },
+    "Gateway": {
+      "sendMessage": {
+        "action": "DENY",
+        "description": "Compliance-strict: outbound messages from the agent are blocked. Route customer-facing communication through an approved, logged channel."
+      }
+    },
+    "Network": {
+      "fetch": {
+        "action": "DENY",
+        "description": "Compliance-strict: outbound HTTP from the agent is blocked. Allowlist specific domains via a Watchtower org policy if a workflow needs them."
+      },
+      "request": {
+        "action": "DENY",
+        "description": "Compliance-strict: outbound HTTP from the agent is blocked. Allowlist specific endpoints via a Watchtower org policy if a workflow needs them."
+      }
+    }
+  }
+}
